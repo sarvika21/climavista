@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Advisory Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <h1 class="app-title">Clima Vista</h1>
+  </div>
+
+  <!-- Side popup menu -->
+  <div id="menuBox" class="menu-box">
+    <ul>
+      <li><a href="weather.html">🌦 Weather Report</a></li>
+      <li><a href="profile.html">👤 Your Profile</a></li>
+      <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Centered main content -->
+  <div class="main-content">
+    <h2 id="welcomeText" style="cursor:pointer; color:#0077cc;">
+      Welcome Sarvika, check today's weather!
+    </h2>
+  </div>
+
+  <script>
+    // ✅ Toggle menu visibility
+    function toggleMenu() {
+      document.getElementById("menuBox").classList.toggle("show");
+    }
+
+    // ✅ Redirect to weather report when user clicks on welcome text
+    function goToWeather() {
+      window.location.href = "weather.html";
+    }
+
+    // ✅ Check login status
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!user) {
+      alert("Please log in first!");
+      window.location.href = "index.html";
+    } else {
+      // ✅ Show user's name dynamically
+      const welcomeText = document.getElementById("welcomeText");
+      welcomeText.innerText = `Welcome ${user.name}, check today's weather!`;
+
+      // ✅ When user clicks the welcome text → go to weather page
+      welcomeText.addEventListener("click", goToWeather);
+    }
+
+    // ✅ Logout function
+    function logout() {
+  localStorage.removeItem("loggedInUser");
+  localStorage.removeItem("lastSearchedCity");
+  window.location.href = "index.html";
+  }
+
+  </script>
+</body>
+</html>
